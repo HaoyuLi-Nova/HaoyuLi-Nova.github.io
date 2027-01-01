@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111722">
+<title>RayLift · 多视角场景审阅</title><link rel="stylesheet" href="review.css"><script defer src="review.js"></script></head>
+<body>
+<header><div class="row shell"><svg width="36" height="36" viewBox="0 0 36 36"><g stroke="#60ebce" stroke-width="3.3" fill="none" stroke-linejoin="round"><path d="M3 10 18 3 33 10 18 17Z" fill="#60ebce"/><path d="M3 18 18 25 33 18M3 26 18 33 33 26"/></g></svg><strong>RayLift</strong><span class="brand">Scene Viewer</span><i></i><span class="mono version">SLN202701010015</span><button id="about">数据与操作说明 ↗</button></div></header>
+<main class="shell">
+<div class="intro row"><div><div class="eyebrow">MULTI-VIEW &nbsp; / &nbsp; 03 CASES</div><h1>多视角场景审阅</h1></div><i></i><nav class="row" id="examples"></nav></div>
+<section class="main">
+<div class="row title"><span class="mono" id="sid"></span><h2 id="name"></h2><i></i><button id="copy">分享当前帧 ↗</button></div>
+<div class="panels">
+<section><div class="row sub"><b>3D 场景</b><i></i><button id="rig" aria-pressed="true">相机</button><button id="trace" aria-pressed="true">轨迹</button><button id="reset">复位</button></div>
+<div class="screen" id="space"><canvas id="world" width="960" height="528" aria-label="三维场景，拖动旋转，滚轮缩放"></canvas>
+<span class="badge mono">3D &nbsp; / &nbsp; XYZ</span><div class="hint">拖动旋转 · 滚轮缩放 · 点击相机切换</div><div class="zoom"><button id="plus">+</button><button id="minus">−</button></div></div>
+</section>
+<section><div class="row sub"><b id="camName">C04</b><i></i><button id="raw">原图</button><button id="mask" aria-pressed="true">掩码</button><button id="points" aria-pressed="true">表面点</button><button id="expand" aria-label="全屏">⛶</button></div>
+<div class="screen" id="picture"><video id="rgb" playsinline muted loop preload="auto"></video><canvas width="1280" height="704" id="layer"></canvas><span id="visible" class="badge"></span><span id="loading">正在载入…</span><div class="hint" id="inspect">点击物体或表面点检查对应关系</div></div>
+</section></div>
+<div class="row timeline"><button id="play" aria-label="播放或暂停">▶</button><button id="prev" title="上一帧">❮</button><button id="next" title="下一帧">❯</button><input id="time" aria-label="帧位置" type="range" min="0" max="120" step="1" value="0"><span id="at" class="mono">000 / 120</span><button id="speed">1×</button></div>
+<div class="row detail"><label>实例 <select id="objects" aria-label="检查实例"></select></label><button id="unselect">取消选点</button><i></i><span id="coords">点击右侧表面点，跨机位追踪同一个点。</span></div>
+</section>
+<div class="row cameras"><h2>相机阵列 <span class="mono">24</span></h2><i></i><div id="filter" class="row"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="global">全局</button><button data-filter="local">局部</button><button data-filter="static">固定</button><button data-filter="dynamic">运动</button></div></div>
+<div id="thumbs"></div>
+<div class="row note"><span id="desc"></span><i></i><span>首帧缩略图 · 选择机位后保持时间位置</span></div>
+<footer><b>本场观察重点</b><p id="story"></p><details><summary>本场素材来源与署名</summary><div id="credits"></div></details></footer>
+</main>
+<dialog id="help"><button id="close">关闭 ×</button><h2>如何看这三组样本</h2>
+<p>从首批 1,274 场中挑出单刚体运动、人物与物体遮挡、动物形变三组。每场 121 帧，24 帧/秒，12 个全局机位与 12 个局部机位同步采集。</p>
+<p><b>左侧空间</b>　根据多机位首帧深度、颜色和物体表面运动重建动态点云。网格是地面参考，青色相机是当前视角，橙色轨迹表示主角表面采样点的平均位置变化。拖动旋转，滚轮或加减键缩放。点云只覆盖抽样表面。</p>
+<p><b>右侧画面</b>　视频由 1280 × 704 原片缩放至 720 × 396，掩码按 320 × 176 采样显示。白点来自可见性标注 vis_t，选中点以高亮圆环标识。隐藏点不在图像上绘制，仍可在三维视图中定位。</p>
+<p><b>试一试</b>　暂停后选一个点，切换相机查看遮挡，或拖动时间轴观察运动。坐标单位为米。空格播放或暂停，左右方向键逐帧检查。分享链接可定位到场景、机位、帧和选中点。</p>
+</dialog></body></html>
